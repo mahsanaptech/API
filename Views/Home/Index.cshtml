@@ -1,0 +1,46 @@
+﻿@{
+	ViewData["Title"] = "AI Image Generator";
+}
+<div style="max-width: 700px; margin: 50px auto; padding: 30px; background: #0d1117;
+color: #ddd; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+	<h2 style="text-align: center; color: #58a6ff;">
+		Image Banayein (Project:
+		API)
+	</h2>
+	<form method="post" asp-action="Generate">
+<textarea name="prompt" rows="5" placeholder="Prompt likho English mein
+(best results)&#10;Misal: cyberpunk Karachi night neon lights ultra detailed"
+		  style="width:100%; padding:15px; background:#161b22; border:1px
+solid #444; border-radius:8px; color:white; font-size:1.1rem;
+resize:vertical;"></textarea>
+		<button type="submit" style="display:block; margin:20px auto; padding:12px
+
+40px; background:#238636; border:none; border-radius:6px; color:white; font-
+size:1.1rem; cursor:pointer;">
+
+			Generate Image
+		</button>
+	</form>
+	@if (ViewBag.Error != null)
+	{
+		<p style="color:#f85149; text-align:center;">@ViewBag.Error</p>
+	}
+	@if (ViewBag.Image != null)
+	{
+		<div style="text-align:center; margin-top:30px;">
+			<h4 style="color:#8b949e;">Generated for: @ViewBag.Prompt</h4>
+			<!-- Image show -->
+			<img id="generatedImg" src="@ViewBag.Image" alt="Generated Image"
+				 style="max-width:100%; border-radius:12px; box-shadow:0 5px 15px
+	rgba(0,0,0,0.6);" />
+			<!-- Download button -->
+			<br><br>
+			<a href="@ViewBag.Image" download="generated-image.png"
+			   style="display:inline-block; padding:10px 25px; background:#1f6feb;
+	color:white; text-decoration:none; border-radius:6px; font-weight:bold;
+	cursor:pointer;">
+				Download Image
+			</a>
+		</div>
+	}
+</div>
